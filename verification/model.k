@@ -11,7 +11,7 @@ fn main() {
     for ni in 7 {
         for rev in 2 {
             for known in 2 {
-                var st = web_session::new_store(200);
+                var st = web_session::new_store(300);
                 assert(web_session::create_session(st, "sess_alpha1", 99, 100, 200));
                 if rev == 1 { assert(web_session::revoke_session(st, "sess_alpha1")); }
                 let sid = if known == 1 { "sess_alpha1" } else { "sess_other2" };
