@@ -1,0 +1,8 @@
+{
+  "scope": "有界服务端会话存储：支持空闲超时、绝对 TTL 到期校验、滑动续期及撤销态拦截。",
+  "domain": "有效会话、空闲超时、绝对过期、已撤销与未知会话 ID 组合。",
+  "mutant": [
+    "now_sec >= exp || now_sec >= idle",
+    "now_sec > exp || now_sec >= idle"
+  ]
+}
