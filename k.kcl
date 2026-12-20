@@ -1,6 +1,6 @@
 package {
     name = "web_session"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0447 K 会话存储 (网络服务 / 服务框架)"

@@ -25,5 +25,15 @@ fn main() {
     var st2 = web_session::new_store(50);
     assert(web_session::create_session(st2, "sess_00002", 7, 0, 200));
     assert(web_session::load_session(st2, "sess_00002", 49).ok);
+    // diagnostic coverage
+    assert(web_session::session_diagnostic(0) == "ok");
+    assert(web_session::session_diagnostic(1) == "invalid_session_id");
+    assert(web_session::session_diagnostic(2) == "session_not_found");
+    assert(web_session::session_diagnostic(3) == "session_revoked");
+    assert(web_session::session_diagnostic(4) == "session_expired");
+    assert(web_session::session_diagnostic(99) == "unknown_session_error");
+    assert(web_session::session_diagnostic(-1) == "unknown_session_error");
+    // edge coverage
+    assert(!web_session::revoke_session(st, "sess_nonexistent"));
     print("E2E OK");
 }
