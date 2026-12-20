@@ -1,4 +1,4 @@
-namespace core;
+namespace web_session_core;
 import std;
 
 fn hash_sid(sid: const u8[:]) -> u64 {

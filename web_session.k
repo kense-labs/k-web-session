@@ -1,6 +1,6 @@
 namespace web_session;
 import std;
-import .internal.core;
+import .internal.web_session_core;
 
 struct SessionStore {
     hashes:   u64[16]  = [0; 16],
@@ -36,7 +36,7 @@ fn session_diagnostic(rc: i64) -> const u8[:] {
 
 fn create_session(st: SessionStore&, sid: const u8[:], user_id: i64, now_sec: i64, abs_ttl: i64) -> bool {
     if sid.len < 8 || abs_ttl <= 0 || st.count >= 16 { return false; }
-    st.hashes[st.count] = core::hash_sid(sid);
+    st.hashes[st.count] = web_session_core::hash_sid(sid);
     st.user_ids[st.count] = user_id;
     st.abs_exp[st.count] = now_sec + abs_ttl;
     st.idle_exp[st.count] = now_sec + st.idle_ttl;
@@ -46,7 +46,7 @@ fn create_session(st: SessionStore&, sid: const u8[:], user_id: i64, now_sec: i6
 }
 
 fn revoke_session(st: SessionStore&, sid: const u8[:]) -> bool {
-    let h = core::hash_sid(sid);
+    let h = web_session_core::hash_sid(sid);
     for i in st.count {
         if st.hashes[i] == h { st.revoked[i] = true; return true; }
     }
@@ -57,7 +57,7 @@ fn load_session(st: SessionStore&, sid: const u8[:], now_sec: i64) -> SessionRes
     if sid.len < 8 {
         return SessionResult { ok: false, rc: 1, .. };
     }
-    let h = core::hash_sid(sid);
+    let h = web_session_core::hash_sid(sid);
     var idx: i64 = -1;
     for i in st.count {
         if st.hashes[i] == h { idx = i; break; }
