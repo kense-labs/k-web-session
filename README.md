@@ -1,6 +1,6 @@
 # k-web-session
 
-K0447 · 会话存储 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0447 · 会话存储 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 有界服务端会话存储：支持空闲超时、绝对 TTL 到期校验、滑动续期及撤销态拦截。
 
@@ -11,7 +11,7 @@ K0447 · 会话存储 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import web_session;`：
 
 ```sh
-k add kense-labs/k-web-session --version "^0.1.0"
+k add kense-labs/k-web-session --version "^0.1.1"
 k lock
 k audit
 ```
